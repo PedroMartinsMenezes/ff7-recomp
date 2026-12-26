@@ -132,6 +132,7 @@ Cada pasta tem a cópia do que precisa e funciona sozinha.
 | `indexar.py` | Lista os modelos dos cenários. |
 | `converter.py` | Converte tudo para GLB e faz as prévias. |
 | `catalogo.py` | Monta o `catalogo.html`. |
+| `visualizar.py` | Prepara os modelos para o catálogo abri-los no Babylon.js Sandbox. |
 | `verificar.py` | Confere a estrutura dos GLB. |
 | `bm.py`, `batalha.py` | Leitura e conversão dos modelos e arenas de batalha. |
 | `fm.py`, `campo.py` | Leitura e conversão dos modelos dos cenários. |

@@ -7,4 +7,4 @@ if __name__=='__main__':
     D=os.path.abspath(sys.argv[1]);n=int(sys.argv[2]) if len(sys.argv)>2 else 4
     if os.path.exists(D) and os.listdir(D):sys.exit('A pasta de saida precisa estar vazia: '+D)
     if not os.path.isdir(caminhos.ORIGINAL+'FIELD'):sys.exit('Pasta original nao encontrada: '+caminhos.ORIGINAL)
-    L=indexar.indexar(n);Q,dup=converter.converter(D,L,n);catalogo.catalogo(D,Q,dup);sys.exit(verificar.verificar(D,n))
+    L=indexar.indexar(n);Q,dup=converter.converter(D,L,n);catalogo.catalogo(D,Q,dup,n);sys.exit(verificar.verificar(D,n))

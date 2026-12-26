@@ -2,7 +2,7 @@
 
 Modelos do Disco 1 em **GLB** (glTF 2.0), com cores, texturas, esqueleto e animações no próprio arquivo.
 
-**Para escolher um modelo, abra [catalogo.html](catalogo.html) no navegador:** tem uma imagem de cada um e busca por nome ou cenário.
+**Para escolher um modelo, abra [catalogo.html](catalogo.html) no navegador:** tem uma imagem de cada um e busca por nome ou cenário. Clique em um modelo para vê-lo em 3D.
 
 ## Conteúdo
 
@@ -16,6 +16,15 @@ Modelos do Disco 1 em **GLB** (glTF 2.0), com cores, texturas, esqueleto e anima
 | `personagens_secundarios/` | 205 | Demais personagens dos cenários e variações dos principais. |
 | `objetos_de_campo/` | 193 | Baús, portas, veículos, animais e outros modelos dos cenários. |
 | `previas/` | 941 | Imagens usadas pelo catálogo. |
+
+## Ver em 3D pelo catálogo
+
+Ao clicar em um modelo, o catálogo abre o [Babylon.js Sandbox](https://sandbox.babylonjs.com) em outra aba, já com o modelo.
+
+- Precisa de internet, para carregar a página da sandbox. O modelo não é enviado ao servidor dela: vai na parte do endereço que fica só no navegador.
+- Os dados vêm da pasta `visualizar/`, que precisa ficar ao lado do `catalogo.html`.
+- Seis personagens de cenário (BALLET, CID, CLOUD, EARITH, TIFA e YUFI) são grandes demais para caber no endereço. Neles, a sandbox mostra só parte das animações, e o catálogo informa quantas. O arquivo GLB tem todas.
+- Testado no Chrome e no Edge. Outros navegadores podem ter um limite menor para o tamanho do endereço.
 
 ## Como abrir
 
@@ -45,7 +54,7 @@ Modelos do Disco 1 em **GLB** (glTF 2.0), com cores, texturas, esqueleto e anima
 ## Conferência
 
 Todos os GLB passaram por uma checagem automática de estrutura, e as malhas foram lidas do disco sem sobras nem falhas.
-As imagens do catálogo foram geradas a partir dos próprios GLB. Não testei em Blender nem em outro visualizador.
+As imagens do catálogo foram geradas a partir dos próprios GLB. Abri uma amostra no Babylon.js Sandbox, com texturas e animações corretas. Não testei no Blender.
 
 ## Inimigos repetidos
 
