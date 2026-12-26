@@ -1,0 +1,120 @@
+"""Divide a secao FIELD pelos prefixos dos nomes.  Uso interno: subsecoes.py ARQUIVO.md"""
+import sys,re
+P=dict(x.split('=') for x in '''4SBWY=Midgar, sob a placa do Setor 4 e subterrâneo
+5MIN1=Casa de dois andares
+ANCNT=Capital Esquecida e altar da água
+ANFRST=Floresta Antiga
+ASTAGE=Gold Saucer, Event Square
+BLACKBG=Telas pretas (transições e eventos)
+BLIN=Prédio da Shinra
+BLUE=Capital Esquecida
+BONEVIL=Bone Village
+BUGIN=Observatório de Bugenhagen
+BWHLIN=Gold Saucer, dentro da roda-gigante
+CANON=Mako Cannon
+CHORACE=Gold Saucer, Chocobo Square
+CHRIN=Interior da igreja
+CLSIN=Gold Saucer, arena e museu de Dio
+COLNE=Mansão de Corneo e esgoto
+COLO=Gold Saucer, Battle Square
+CON=Fort Condor
+COREL=Corel¹
+COS=Cosmo Canyon
+CRATER=Cratera
+CRCIN=Gold Saucer, bilheteria e sala de espera do Chocobo Square
+DATIAO=Wutai, estátua Da-chao
+DEL=Costa del Sol
+DESERT=Deserto de Corel
+EAL=Casa de Aerith¹
+ELM=Kalm
+FR=Fazenda de chocobos
+FSHIP=Dirigível Highwind
+GAI=Gaea's Cliff
+GAMES=Gold Saucer, Wonder Square
+GHOT=Gold Saucer, Ghost Hotel
+GIDUN=Caverna dos Gi
+GLD=Gold Saucer, entrada e teleférico
+GNMK=Gongaga, reator destruído
+GON=Gongaga
+HIDEWAY=Passagem escondida
+HILL=Colina¹
+HOLU=Base de Gaea's Cliff
+HYOU=Grande Geleira
+ICEDUN=Frostbite Cave
+IT=Mideel
+JAIL=Prisão de Corel
+JET=Gold Saucer, Speed Square
+JT=Templo dos Anciões
+JUN=Junon
+KURO=Templo dos Anciões, interior
+LAS=Cratera do Norte e batalha final
+LIFE=Lifestream¹
+LOS=Capital Esquecida
+MD1=Midgar, Setor 1
+MD8=Midgar, Setor 8
+MDS5=Midgar, favela do Setor 5
+MDS6=Midgar, Setor 6
+MDS7=Midgar, favela do Setor 7
+MKT=Wall Market, lojas e interiores
+MOVE_=Grande Geleira, telas de passagem
+MRKT=Wall Market
+MTCRL=Monte Corel
+MTNVL=Monte Nibel
+NCO=North Corel
+NIV=Nibelheim
+NMKIN=Interior dos reatores nº 1 e nº 5
+NVDUN=Monte Nibel, cavernas
+NVMIN=Nibelheim, casas
+NVMKIN=Reator de Nibel, interior
+ONNA=Honey Bee Inn
+PILLAR=Midgar, pilar do Setor 7¹
+PSDUN=Mythril Mine
+Q_=Avião Gelnika¹
+RCKT=Rocket Town e foguete
+RKT=Rocket Town, casas e lojas
+SANDUN=Corral Valley, caverna
+SANGO=Corral Valley
+SEMKIN=Reator submarino
+SHIP=Navio cargueiro
+SHPIN=Navio cargueiro, interior
+SINBIL=Prédio da Shinra, exterior
+SININ=Mansão Shinra
+SLFRST=Sleeping Forest
+SMKIN=Reator nº 5
+SN=Icicle Inn
+SOUTHMK=Reator nº 5
+SPIPE=Reator submarino, túneis
+SUBIN=Submarino
+TIN_=Interior do trem
+TRACKIN=Interior de um caminhão¹
+TRNAD=Whirlwind Maze
+TUNNEL=Túnel dos trens (Winding Tunnel)
+UJUN=Junon inferior
+UT=Wutai, casas, lojas e montanha
+UUTAI=Wutai
+WCRIMB=Midgar, subida pela placa
+WHITE=Telas brancas (transições e eventos)
+WM=Sem conteúdo útil; reservados para o mapa-múndi
+WOA=Whirlwind Maze
+YOUGAN=Planícies e região selvagem
+YUFY=Eventos de Yuffie¹
+ZCOAL=Trem de carvão
+ZMIND=Local não identificado
+ZZ=Casas isoladas e cavernas de matéria'''.split('\n'))
+SOLO={'WHITEIN'}
+K=sorted(P,key=len,reverse=True)
+p=sys.argv[1];t=open(p,encoding='utf-8').read()
+m=re.search(r'(<details id="field">\n<summary>.*?</summary>\n\n)(.*?)(\n\n</details>)',t,re.S)
+L=m[2].split('\n');head=L[:2];rows=L[2:]
+G={};nm={}
+for r in rows:
+    b=re.match(r'\| `FIELD/([^`.]+)',r)[1]
+    k=next((k for k in K if b.startswith(k)),None) if b not in SOLO else None
+    G.setdefault(k,[]).append(r);nm.setdefault(k,set()).add(b)
+assert set(P)<=set(G)
+sub=lambda s,v:f'<details>\n<summary>{s} ({len(v)} arquivos)</summary>\n\n'+'\n'.join(head+v)+'\n\n</details>'
+o=['Agrupado pelo prefixo comum dos nomes. Nomes avulsos, que não formam um grupo, estão em **Demais arquivos**, no fim da seção.']
+o+=[sub(f'<b>{k}</b> – {P[k]}',G[k]) for k in sorted(P)]
+o.append(sub('<b>Demais arquivos</b> – Nomes avulsos',G[None]))
+t=t[:m.start(2)]+'\n\n'.join(o)+t[m.end(2):]
+open(p,'w',encoding='utf-8').write(t)

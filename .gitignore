@@ -1,0 +1,20 @@
+# Imagem do CD e arquivos do jogo: nunca versionar
+*.bin
+*.cue
+*.iso
+*.img
+/D1/original/*
+!/D1/original/iso-files-here.txt
+
+# Arquivos gerados: so os scripts e os .md sao versionados
+/D1/extracted/*
+!/D1/extracted/asset-files-here.txt
+!/D1/extracted/*.md
+!/D1/extracted/scripts/
+!/D1/extracted/modelos_3d/
+/D1/extracted/modelos_3d/*
+!/D1/extracted/modelos_3d/README.md
+
+__pycache__/
+*.so
+*.tmp
