@@ -364,6 +364,7 @@ for i in range(6): FIX[f'MINI/INITDAT{i}.BIN']=X('Dados','Binário (10.240 bytes
 WMN={'0':'superfície','2':'mundo submarino','3':'mapa da Grande Geleira'}
 songs={int(k):v[1] for k,v in json.load(open(H+'/musicas.json')).items()}
 files=sorted(os.path.relpath(os.path.join(r,f),O).replace(os.sep,'/') for r,_,fs in os.walk(O) for f in fs)
+files=[f for f in files if f!='iso-files-here.txt']  # marcador do repositorio, nao e do jogo
 hs=collections.defaultdict(list);meta={}
 for f in files:
     p=O+'/'+f

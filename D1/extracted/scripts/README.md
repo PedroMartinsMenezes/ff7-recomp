@@ -14,7 +14,9 @@ A própria pasta `original/` também pode ser gerada, a partir da imagem do CD.
 
 ## Preparação
 
-Precisa de Linux ou WSL, com Python 3 e `gcc`. Uma vez só, a partir da pasta `scripts/`:
+Precisa de Linux ou WSL, com Python 3 e `gcc`. No Ubuntu ou Debian: `sudo apt install gcc python3-venv`.
+
+Uma vez só, a partir da pasta `scripts/`:
 
 ```bash
 python3 -m venv ~/ff7-venv

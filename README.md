@@ -6,6 +6,7 @@ O repositório tem só os scripts e a documentação. **Nenhum arquivo do jogo e
 ## Como gerar os arquivos do Disco 1
 
 Precisa de Linux ou WSL, com `git`, Python 3 e `gcc`, e de cerca de 4 GB livres.
+No Ubuntu ou Debian: `sudo apt install git gcc python3-venv`.
 
 1. Copie a imagem do CD (`.bin`, versão americana SCUS-94163) para a pasta `D1/`.
 2. Prepare o Python e gere tudo:
