@@ -9,7 +9,7 @@ A própria pasta `original/` também pode ser gerada, a partir da imagem do CD.
 | `imagens/` | Tudo o que está em `extracted/imagens/`. |
 | `video/` | Os filmes em MP4 e a trilha original em WAV. |
 | `audio/` | Músicas, efeitos, MIDI, amostras e SoundFont. |
-| `modelos_3d/` | Os modelos em GLB, as prévias e o catálogo. |
+| `modelos_3d/` | Os modelos em GLB, as prévias, o catálogo e as cópias para vê-los em 3D. |
 | `documento/` | O `ARQUIVOS_ORIGINAIS.md`. |
 
 ## Preparação
@@ -40,6 +40,13 @@ Deixe a imagem do CD (`.bin`) na pasta acima de `extracted/` e rode, a partir da
 - Precisa de cerca de 4 GB livres, além da imagem.
 - O que já existe é mantido. Se for interrompido, rode de novo: as etapas concluídas são puladas.
 - Para só conferir os arquivos, use `conferir.py`.
+
+Depois de um `git pull` que mude os scripts, os arquivos já gerados não são refeitos sozinhos. Apague a pasta da parte que mudou e rode o `gerar_tudo.py` de novo. Exemplo com os modelos 3D, a partir da raiz do repositório:
+
+```bash
+rm -r D1/extracted/modelos_3d
+git restore D1/extracted/modelos_3d    # traz de volta o README.md da pasta
+```
 
 A imagem usada é a versão americana (SCUS-94163), com SHA-256
 `385d416b651f8ab2a9dee78718e6dd7ae5d83af37507395b990c4d7923d9e5bd`.

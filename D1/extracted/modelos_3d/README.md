@@ -16,6 +16,7 @@ Modelos do Disco 1 em **GLB** (glTF 2.0), com cores, texturas, esqueleto e anima
 | `personagens_secundarios/` | 205 | Demais personagens dos cenários e variações dos principais. |
 | `objetos_de_campo/` | 193 | Baús, portas, veículos, animais e outros modelos dos cenários. |
 | `previas/` | 941 | Imagens usadas pelo catálogo. |
+| `visualizar/` | 941 | Cópias compactadas que o catálogo usa para abrir os modelos em 3D (108 MB). |
 
 ## Ver em 3D pelo catálogo
 

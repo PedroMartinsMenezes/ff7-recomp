@@ -3,7 +3,7 @@
 Imagens, sons, vídeos e modelos 3D extraídos da pasta `original/` e convertidos para formatos comuns.
 A pasta `original/` foi apenas lida.
 
-Total: cerca de 12.700 arquivos, 3,1 GB.
+Total: cerca de 13.650 arquivos, 3,2 GB.
 
 ## Conteúdo
 
@@ -47,7 +47,7 @@ Todas em PNG, com transparência onde o jogo a usa. Em `cenarios/`, as áreas va
 
 | Pasta | Arquivos | Conteúdo |
 |---|---:|---|
-| `modelos_3d/` | 941 modelos | Personagens, inimigos, armas, cenários de batalha e objetos em GLB, com animações. Veja o [README](modelos_3d/README.md) e o [catálogo](modelos_3d/catalogo.html). |
+| `modelos_3d/` | 941 modelos | Personagens, inimigos, armas, cenários de batalha e objetos em GLB, com animações. Veja o [README](modelos_3d/README.md) e o [catálogo](modelos_3d/catalogo.html), que abre cada modelo em 3D no navegador. |
 
 ## Como ler os nomes
 
