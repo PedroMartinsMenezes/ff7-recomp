@@ -1,0 +1,17 @@
+# Pendências
+
+Situação em 27/12/2026. Marque com `[x]` o que for concluído.
+
+## O que ainda não foi testado
+
+- [ ] **Geração completa em um clone com a versão atual.** O processo inteiro foi testado antes de incluir a visualização 3D do catálogo. Depois disso, só a etapa dos modelos, que foi a que mudou, foi testada de novo.
+- [ ] **Modelos no Blender.** Uma amostra foi aberta só no Babylon.js Sandbox.
+- [ ] **Catálogo no Firefox.** A visualização 3D foi testada no Chrome e no Edge. O Firefox pode ter um limite menor para o tamanho do endereço.
+- [ ] **MIDI com o SoundFont `FF7_PSX.sf2`.** A estrutura do arquivo foi conferida, mas ele não foi testado tocando os MIDIs.
+
+## O que ficou de fora da extração
+
+- [ ] **Modelos 3D** de magias, invocações, mapa-múndi e minigames.
+- [ ] **Texturas do mapa-múndi:** podem faltar as dos arquivos `WM2` e `WM3`, que não foram identificadas.
+- [ ] **Músicas 16, 18 e 98:** não foram encontradas no Disco 1.
+- [ ] **Discos 2 e 3.** Os scripts foram feitos e testados só com o Disco 1.

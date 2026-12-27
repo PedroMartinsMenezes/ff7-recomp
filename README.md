@@ -34,3 +34,4 @@ No fim, o programa confere cada arquivo gerado com a lista de referência.
 - [Classificação de cada arquivo do CD](D1/extracted/ARQUIVOS_ORIGINAIS.md)
 - [Modelos 3D](D1/extracted/modelos_3d/README.md)
 - [Scripts](D1/extracted/scripts/README.md)
+- [Pendências](PENDENCIAS.md)
