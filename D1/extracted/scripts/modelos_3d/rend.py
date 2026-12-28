@@ -51,3 +51,8 @@ class Doc:
         tw=np.array([t.shape[1] for t in s.tx]or[0],'i4');th=np.array([t.shape[0] for t in s.tx]or[0],'i4');v=ctypes.c_void_p
         _R(len(ti),X.ctypes.data_as(v),ti.ctypes.data_as(v),tp,tw.ctypes.data_as(v),th.ctypes.data_as(v),W,H,rgb.ctypes.data_as(v),z.ctypes.data_as(v))
         return Image.fromarray(np.clip(rgb,0,255).astype('u1'))
+def mosaico(p,W=320,n=16,yaw=30,pitch=25,bg=(90,100,115)):
+    """imagem com as malhas de um GLB lado a lado, cada uma no seu tamanho maximo"""
+    d=Doc(p);N=d.j['scenes'][0]['nodes'][:n];k=math.ceil(len(N)**.5);c=W//k;im=Image.new('RGB',(W,W),bg)
+    for i,x in enumerate(N):d.j['scenes'][0]['nodes']=[x];im.paste(d.draw(None,0,yaw,pitch,c,c,bg),(i%k*c,i//k*c))
+    return im

@@ -138,6 +138,8 @@ Cada pasta tem a cópia do que precisa e funciona sozinha.
 | `previas.py` | Gera imagens com as opções acima. |
 | `indexar.py` | Lista os modelos dos cenários. |
 | `converter.py` | Converte tudo para GLB e faz as prévias. |
+| `extras.py` | Gera as pastas de invocações, magias, mapa-múndi e minigames. |
+| `magias.py`, `mundo.py`, `minigames.py` | Leitura desses modelos. |
 | `catalogo.py` | Monta o `catalogo.html`. |
 | `visualizar.py` | Prepara os modelos para o catálogo abri-los no Babylon.js Sandbox. |
 | `verificar.py` | Confere a estrutura dos GLB. |

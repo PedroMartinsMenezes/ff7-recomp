@@ -9,7 +9,7 @@ AQUI=os.path.dirname(os.path.abspath(__file__));X=os.path.dirname(AQUI);DISCO=os
 # (nome, script, pastas que a etapa produz); '' = o conteudo todo vai para modelos_3d
 ETAPAS=[('imagens','imagens/gerar.py',['imagens']),('video','video/gerar.py',['video','audio/filmes_xa']),
  ('audio','audio/gerar.py',['audio/'+x for x in('musica','efeitos','musica_midi','efeitos_midi','amostras','FF7_PSX.sf2')]),
- ('modelos','modelos_3d/gerar.py',['modelos_3d/'+x for x in('personagens_batalha','armas','inimigos','cenarios_de_batalha','personagens_campo','personagens_secundarios','objetos_de_campo','previas','visualizar','catalogo.html')])]
+ ('modelos','modelos_3d/gerar.py',['modelos_3d/'+x for x in('personagens_batalha','armas','inimigos','cenarios_de_batalha','personagens_campo','personagens_secundarios','objetos_de_campo','invocacoes','magias','efeitos_de_magias','mapa_mundi','minigames','previas','visualizar','catalogo.html')])]
 def roda(*a):
     r=subprocess.run([sys.executable,*a],env={**os.environ,'FF7_ORIGINAL':ORIG})
     if r.returncode: sys.exit('Falhou: '+a[0])

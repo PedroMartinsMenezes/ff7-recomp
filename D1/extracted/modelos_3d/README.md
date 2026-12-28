@@ -15,8 +15,13 @@ Modelos do Disco 1 em **GLB** (glTF 2.0), com cores, texturas, esqueleto e anima
 | `personagens_campo/` | 9 | Os nove personagens na versão simplificada usada nos cenários. |
 | `personagens_secundarios/` | 205 | Demais personagens dos cenários e variações dos principais. |
 | `objetos_de_campo/` | 193 | Baús, portas, veículos, animais e outros modelos dos cenários. |
-| `previas/` | 941 | Imagens usadas pelo catálogo. |
-| `visualizar/` | 941 | Cópias compactadas que o catálogo usa para abrir os modelos em 3D (108 MB). |
+| `invocacoes/` | 30 | As criaturas das invocações, com animações. Os Cavaleiros da Távola Redonda são 13 arquivos. |
+| `magias/` | 6 | Personagens que aparecem em magias, como o ceifador e o anjo. |
+| `efeitos_de_magias/` | 197 | Peças dos efeitos de magias, invocações e golpes: esferas, anéis, rochas, cartas. |
+| `mapa_mundi/` | 55 | 37 personagens, veículos e construções, e o terreno do mapa. |
+| `minigames/` | 412 | Moto, corrida de chocobos, snowboard, montanha-russa, submarino e Forte Condor. |
+| `previas/` | 1.641 | Imagens usadas pelo catálogo. |
+| `visualizar/` | 1.639 | Cópias compactadas que o catálogo usa para abrir os modelos em 3D (131 MB). |
 
 ## Ver em 3D pelo catálogo
 
@@ -25,6 +30,7 @@ Ao clicar em um modelo, o catálogo abre o [Babylon.js Sandbox](https://sandbox.
 - Precisa de internet, para carregar a página da sandbox. O modelo não é enviado ao servidor dela: vai na parte do endereço que fica só no navegador.
 - Os dados vêm da pasta `visualizar/`, que precisa ficar ao lado do `catalogo.html`.
 - Seis personagens de cenário (BALLET, CID, CLOUD, EARITH, TIFA e YUFI) são grandes demais para caber no endereço. Neles, a sandbox mostra só parte das animações, e o catálogo informa quantas. O arquivo GLB tem todas.
+- O mapa-múndi inteiro e a pista grande do snowboard não cabem no endereço. O catálogo só oferece o download, mas os dois também estão divididos em partes, que abrem em 3D.
 - Testado no Chrome e no Edge. Outros navegadores podem ter um limite menor para o tamanho do endereço.
 
 ## Como abrir
@@ -38,6 +44,10 @@ Ao clicar em um modelo, o catálogo abre o [Babylon.js Sandbox](https://sandbox.
 - `BALLET` é Barret, `EARITH` é Aerith, `KETCY` é Cait Sith, `YUFI` é Yuffie, `VINSENT` é Vincent e `SEFIROS` é Sephiroth. São as grafias do disco.
 - `HICLOUD` é o Cloud com mais polígonos. `GALL`, `DEATHGIG`, `HELLMASK` e `CHAOS` são as transformações de Vincent.
 - `MD1STIN_m02`: primeiro cenário em que o modelo aparece e sua posição nele. O disco não traz o nome desses personagens.
+- **Invocações e magias:** nome do arquivo original e, depois dele, o da criatura. `SIVA` é Shiva, `LAMU` é Ramuh, `RIVA` é Leviathan, `VAHAMUT` é Bahamut e `TUPON` é Typoon.
+- **Mapa-múndi:** `terreno_superficie` é o mapa inteiro. `regiao_1` a `regiao_9` são as mesmas terras em partes, da esquerda para a direita e de cima para baixo. `alternativo_41` é a versão do bloco 41 que o substitui durante a história.
+- **Minigames:** o nome começa pelo minigame. `objeto` e `cenario` levam o número da peça no disco, que não traz nomes.
+- Os nomes no mapa-múndi e nos minigames foram dados pela aparência.
 - **Animações:** `anim_00` é a posição de espera em batalha. Nos modelos de cenário, o nome indica de onde a animação veio.
 - **Cenários de batalha:** cada parte é um objeto separado. `ceu_` e `chao_` são as partes gigantes ao redor; oculte-as para enxergar melhor a arena.
 
@@ -50,11 +60,16 @@ Ao clicar em um modelo, o catálogo abre o [Babylon.js Sandbox](https://sandbox.
 - As velocidades (15 quadros/s em batalha e 30 nos cenários) são as usuais do jogo, não foram lidas dos arquivos.
 - `ENEMY015` (Eye) não tem polígonos no disco e ficou de fora. `ENEMY000` é a pirâmide usada como modelo vazio.
 - `STAGE00`, `STAGE60` e `STAGE82` são só um piso preto, como no disco.
-- Não estão aqui os modelos de magias e invocações, do mapa-múndi e dos minigames.
+- **Efeitos de magias:** as peças estão paradas e lado a lado. No jogo, um programa as move, colore e repete.
+- Em alguns efeitos, a textura não está no arquivo: o jogo a copia da tela na hora. Essas peças ficaram brancas e semitransparentes, e o catálogo informa quantos triângulos são.
+- **Corrida de chocobos:** o céu é o mesmo nas duas pistas e está à parte, em `chocobo_pista_curta_ceu`, porque a cúpula esconderia a pista.
+- **Moto:** o cenário está em peças soltas, sem a estrada montada. **Snowboard:** Cloud, Tifa e Cid estão em peças.
+- **Forte Condor:** só há o relevo da encosta, em cinza, porque o fundo do jogo é uma imagem. Os modelos das tropas não foram decifrados.
+- **Modelos repetidos** entre os arquivos dessas pastas foram salvos uma única vez.
 
 ## Conferência
 
-Todos os GLB passaram por uma checagem automática de estrutura, e as malhas foram lidas do disco sem sobras nem falhas.
+Todos os GLB passaram por uma checagem automática de estrutura. As malhas de batalha e dos cenários foram lidas do disco sem sobras nem falhas.
 As imagens do catálogo foram geradas a partir dos próprios GLB. Abri uma amostra no Babylon.js Sandbox, com texturas e animações corretas. Não testei no Blender.
 
 ## Inimigos repetidos

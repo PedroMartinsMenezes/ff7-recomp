@@ -39,18 +39,20 @@ def reduzir(d,n):
     c=json.dumps(j,separators=(',',':'),ensure_ascii=False).encode();c+=b' '*(-len(c)%4)
     return struct.pack('<4sIIII',b'glTF',2,28+len(c)+len(o),len(c),0x4E4F534A)+c+struct.pack('<II',len(o),0x004E4942)+bytes(o)
 def um(x):
-    D,f=x;d=open(f,'rb').read();r=None
+    D,f=x;d=open(f,'rb').read();r=None;k=os.path.relpath(f,D)[:-4].replace(os.sep,'/')
     if not cabe(d):
-        total=len(json.loads(d[20:20+struct.unpack_from('<I',d,12)[0]]).get('animations',[]));a,b=0,total
+        total=len(json.loads(d[20:20+struct.unpack_from('<I',d,12)[0]]).get('animations',[]))
+        if not total: return k,None,True  # sem animacao para tirar: o catalogo so oferece o download
+        a,b=0,total
         while a<b:
             m=(a+b+1)//2
             if cabe(reduzir(d,m)): a=m
             else: b=m-1
         d=reduzir(d,a);assert cabe(d),f;r=(a,total)
-    k=os.path.relpath(f,D)[:-4].replace(os.sep,'/');p=f'{D}/visualizar/{k}.js';os.makedirs(os.path.dirname(p),exist_ok=True)
+    p=f'{D}/visualizar/{k}.js';os.makedirs(os.path.dirname(p),exist_ok=True)
     with open(p,'w') as o: o.write('modelo("'+base64.b64encode(gzip.compress(d,9,mtime=0)).decode()+'")\n')
-    return k,r
+    return k,r,False
 def visualizar(D,n=4):
-    """grava visualizar/ e devolve {'pasta/nome':(animacoes incluidas,total)} dos modelos reduzidos"""
+    """grava visualizar/ e devolve {'pasta/nome':(animacoes incluidas,total)} dos reduzidos e o conjunto dos que nao cabem"""
     with Pool(n) as p: R=p.map(um,[(D,f) for f in sorted(glob.glob(D+'/*/*.glb'))],8)
-    print('visualizar',len(R));return {k:r for k,r in R if r}
+    G={k for k,_,g in R if g};print('visualizar',len(R)-len(G),'sem visualizacao',sorted(G));return {k:r for k,r,_ in R if r},G

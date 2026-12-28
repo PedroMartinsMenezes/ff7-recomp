@@ -34,7 +34,7 @@ class Tex:
             s.c[k]=(f'textura_{tp:02x}_{cl:04x}',Image.fromarray(pg))
         return s.c[k]+('MASK',1.,uv)
 def convert(p,out,name,weapon_dir=None):
-    b,c,o=load(p);B=skel(b,o[0]);nb=len(B);inf=dict(tri=0,anims=0,ossos=nb,armas=0)
+    b,c,o=load(p) if isinstance(p,str) else p;p=p if isinstance(p,str) else 'MAGIA';B=skel(b,o[0]);nb=len(B);inf=dict(tri=0,anims=0,ossos=nb,armas=0)
     kind=[]
     for i in range(c):
         a=b[o[i]:o[i+1]]

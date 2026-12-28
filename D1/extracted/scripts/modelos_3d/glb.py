@@ -124,9 +124,9 @@ def build(path,name,bones,meshes,texf,anims,fps=15,scale=1/500,dbl=True):
     g.save(path);return sum(len(x) for x in G.values())//3
 
 def static(path,name,parts,texf,scale=1/500,dbl=False):
-    """parts [(nome,V,F)] -> um no por parte"""
+    """parts [(nome,V,F[,posicao])] -> um no por parte"""
     g=GLB();M={};n=0
-    for pn,V,F in parts:
+    for pn,V,F,*T in parts:
         VV=[tuple(map(float,x)) for x in np.round(np.array(V,float).reshape(-1,3)@C*scale,6)];G={}
         for f in F:
             r=texf(f)
@@ -137,6 +137,6 @@ def static(path,name,parts,texf,scale=1/500,dbl=False):
                 for k in t:G.setdefault(M[key],[]).append((VV[f[0][k]],0,uv[k] if uv else None,f[2][k] if f[2] else None))
         if not G:continue
         n+=sum(len(x) for x in G.values())//3
-        m=g.prims(G,False);g.j['meshes'][m]['name']=pn;g.j['nodes'].append({'name':pn,'mesh':m});g.j['scenes'][0]['nodes'].append(len(g.j['nodes'])-1)
+        m=g.prims(G,False);g.j['meshes'][m]['name']=pn;g.j['nodes'].append({'name':pn,'mesh':m,**({'translation':T[0]} if T else {})});g.j['scenes'][0]['nodes'].append(len(g.j['nodes'])-1)
     if n:g.save(path)
     return n

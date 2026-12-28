@@ -20,14 +20,14 @@ Clique no título de uma seção para abri-la ou fechá-la.
 
 | Categoria | Arquivos |
 |---|---:|
-| Modelo 3D | 1.232 |
-| Imagem | 783 |
+| Modelo 3D | 1.235 |
+| Imagem | 785 |
 | Script e dados | 718 |
 | Efeito visual | 289 |
 | Outro | 237 |
 | Vídeo | 51 |
 | Programa | 29 |
-| Dados | 26 |
+| Dados | 21 |
 | Áudio | 10 |
 | Configuração | 2 |
 | **Total** | **3.377** |
@@ -4098,18 +4098,18 @@ Agrupado pelo prefixo comum dos nomes. Nomes avulsos, que não formam um grupo, 
 | `MINI/BGM2.LZS` | Áudio | Sequências AKAO, LZS | Músicas nº 45 (Electric de Chocobo) e 47 (Fanfare) para minigame |
 | `MINI/CDREND.BIN` | Outro | Texto | Arquivo fictício para teste de tamanho de setor, segundo o próprio texto |
 | `MINI/CHOCOBO.BIN` | Programa | Código MIPS, GZIP | Minigame da corrida de chocobos |
-| `MINI/CHOCOBO.DAT` | Dados | Pacote com blocos LZS | Gráficos, dados e 4 músicas da corrida de chocobos |
+| `MINI/CHOCOBO.DAT` | Dados | Pacote com blocos LZS | Pistas, modelos, gráficos e 4 músicas da corrida de chocobos |
 | `MINI/CONDOR.BIN` | Programa | Código MIPS, GZIP | Minigame de batalha do Fort Condor |
-| `MINI/CONDOR0.LZS` | Modelo 3D | Pacote binário, LZS | Dados do minigame do Fort Condor, provavelmente modelos |
+| `MINI/CONDOR0.LZS` | Modelo 3D | Pacote binário, LZS | Relevo da encosta do Fort Condor e outros dados, provavelmente os modelos das tropas |
 | `MINI/CONDOR1.LZS` | Imagem | TIM (1ª parte), LZS | Imagem de fundo do Fort Condor; continua em CONDOR2 |
 | `MINI/CONDOR2.LZS` | Imagem | TIM (2ª parte), LZS | Continuação da imagem de CONDOR1 |
 | `MINI/CONDOR3.LZS` | Imagem | Pacote TIM e AKAO, LZS | Painéis e textos do Fort Condor; inclui a música nº 81 |
 | `MINI/CONDOR4.LZS` | Imagem | TIM, LZS | Tela de instruções do minigame do Fort Condor |
 | `MINI/DATA.BIN` | Dados | Binário | Dados de minigame; função não identificada |
 | `MINI/HIGHWAY.BIN` | Programa | Código MIPS, GZIP | Minigame da moto na rodovia |
-| `MINI/H_KAWAI.BIN` | Dados | Binário | Dados do minigame da moto, provavelmente modelos¹ |
+| `MINI/H_KAWAI.BIN` | Modelo 3D | Modelos e animações | Cloud, motos, inimigos e caminhonete do minigame da moto |
 | `MINI/H_TEX.BIN` | Imagem | 51 TIM | Texturas do minigame da moto |
-| `MINI/H_XBIN.BIN` | Dados | Pacote binário com AKAO | Dados do minigame da moto; inclui a música nº 39, Crazy Motorcycle |
+| `MINI/H_XBIN.BIN` | Modelo 3D | Pacote binário com AKAO | Peças do cenário e dados do minigame da moto; inclui a música nº 39, Crazy Motorcycle |
 | `MINI/INITDAT0.BIN` | Dados | Binário (10.240 bytes) | Dados iniciais de minigame, conjunto 0; função não identificada |
 | `MINI/INITDAT1.BIN` | Dados | Binário (10.240 bytes) | Dados iniciais de minigame, conjunto 1; função não identificada |
 | `MINI/INITDAT2.BIN` | Dados | Binário (10.240 bytes) | Dados iniciais de minigame, conjunto 2; função não identificada |
@@ -4122,14 +4122,14 @@ Agrupado pelo prefixo comum dos nomes. Nomes avulsos, que não formam um grupo, 
 | `MINI/SENSUI.SND` | Áudio | Sequência AKAO | Sequência nº 89, trecho de cerca de 1 segundo do minigame do submarino |
 | `MINI/SNOBO.BIN` | Programa | Código MIPS, GZIP | Minigame de snowboard |
 | `MINI/SNOBO2.BIN` | Programa | Código MIPS, GZIP | Minigame de snowboard, segunda versão |
-| `MINI/SUBMAR.BIN` | Programa | Código MIPS, GZIP | Minigame do submarino |
+| `MINI/SUBMAR.BIN` | Programa | Código MIPS, GZIP | Minigame do submarino, com os modelos dos submarinos |
 | `MINI/TEX.BIN` | Imagem | 10 TIM | Texturas da montanha-russa, com a mira de tiro |
 | `MINI/TEXADR.BIN` | Dados | Tabela de endereços | Endereços das texturas de TEX.BIN |
 | `MINI/TIM.LZS` | Imagem | 7 TIM, LZS | Texturas do snowboard (árvores, balões) |
 | `MINI/TIM2.LZS` | Imagem | 18 TIM, LZS | Texturas do snowboard, segunda versão |
 | `MINI/TMD.LZS` | Modelo 3D | TMD, LZS | Modelos do snowboard |
 | `MINI/TMD2.LZS` | Modelo 3D | TMD, LZS | Modelos do snowboard, segunda versão |
-| `MINI/XBIN2.BIN` | Dados | Pacote com AKAO, LZS | Dados da montanha-russa; inclui a música nº 56, Gold Saucer |
+| `MINI/XBIN2.BIN` | Modelo 3D | Pacote com AKAO, LZS | Cenário, trilho e objetos da montanha-russa; inclui a música nº 56, Gold Saucer |
 | `MINI/XBINADR.BIN` | Dados | Tabela de endereços | Endereços dos dados de XBIN2.BIN¹ |
 
 </details>
@@ -4410,8 +4410,8 @@ Agrupado pelo prefixo comum dos nomes. Nomes avulsos, que não formam um grupo, 
 | `WORLD/WM9S.TXZ` | Imagem | Pacote de texturas, dados e AKAO, LZS | Texturas, dados e músicas do mapa-múndi, variação 9 (versão reduzida) |
 | `WORLD/WMA.TXZ` | Imagem | Pacote de texturas, dados e AKAO, LZS | Texturas, dados e músicas do mapa-múndi, variação A |
 | `WORLD/WMAS.TXZ` | Imagem | Pacote de texturas, dados e AKAO, LZS | Texturas, dados e músicas do mapa-múndi, variação A (versão reduzida) |
-| `WORLD/WMB.TXZ` | Dados | Pacote binário, LZS | Pacote do mapa-múndi; função não identificada |
-| `WORLD/WMC.TXZ` | Dados | Pacote binário, LZS | Pacote do mapa-múndi; função não identificada |
+| `WORLD/WMB.TXZ` | Imagem | Pacote de texturas e modelos, LZS | Texturas e modelos do mundo submarino |
+| `WORLD/WMC.TXZ` | Imagem | Pacote de texturas e modelos, LZS | Texturas e modelos do mapa da Grande Geleira |
 | `WORLD/WORLD.BIN` | Programa | Código MIPS, GZIP | Módulo principal do mapa-múndi |
 
 </details>

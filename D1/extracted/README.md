@@ -3,7 +3,7 @@
 Imagens, sons, vídeos e modelos 3D extraídos da pasta `original/` e convertidos para formatos comuns.
 A pasta `original/` foi apenas lida.
 
-Total: cerca de 13.650 arquivos, 3,2 GB.
+Total: cerca de 15.750 arquivos, 3,4 GB.
 
 ## Conteúdo
 
@@ -47,7 +47,7 @@ Todas em PNG, com transparência onde o jogo a usa. Em `cenarios/`, as áreas va
 
 | Pasta | Arquivos | Conteúdo |
 |---|---:|---|
-| `modelos_3d/` | 941 modelos | Personagens, inimigos, armas, cenários de batalha e objetos em GLB, com animações. Veja o [README](modelos_3d/README.md) e o [catálogo](modelos_3d/catalogo.html), que abre cada modelo em 3D no navegador. |
+| `modelos_3d/` | 1.641 modelos | Personagens, inimigos, armas, cenários de batalha, objetos, invocações, magias, mapa-múndi e minigames em GLB. Veja o [README](modelos_3d/README.md) e o [catálogo](modelos_3d/catalogo.html), que abre cada modelo em 3D no navegador. |
 
 ## Como ler os nomes
 
@@ -95,9 +95,9 @@ são independentes. Removê-los não afeta os FLAC nem os WAV de efeitos.
 
 ## Limitações conhecidas
 
-- **Modelos 3D** de magias, invocações, mapa-múndi e minigames não foram extraídos.
+- **Modelos 3D:** faltam as tropas do Forte Condor. As demais limitações estão no [README dos modelos](modelos_3d/README.md#limitações).
 - **Inimigos sem imagem:** a maioria é feita só de polígonos coloridos, sem textura.
-- **Mapa-múndi:** podem faltar texturas dos arquivos `WM2` e `WM3`, que não foram identificadas.
+- **Mapa-múndi:** as texturas do fundo do mar e da Grande Geleira estão só nos modelos 3D, não em PNG.
 - **Músicas 16, 18 e 98** não foram encontradas neste disco.
 - **`SMK.mp4`:** a velocidade (18,75 quadros/s) foi deduzida da estrutura do arquivo.
 - **Texturas repetidas** em `modelos_de_campo/` foram salvas uma única vez.
